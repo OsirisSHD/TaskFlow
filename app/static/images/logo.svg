@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 240 64">
+
+    <rect x="0" y="0"
+          width="64" height="64"
+          rx="16"
+          fill="#635BDF"/>
+
+    <path d="M12 17H35
+             M23 17V47
+             M41 17H53
+             M41 17V47
+             M41 31H52"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <text x="76" y="43"
+          font-family="Arial, sans-serif"
+          font-size="34"
+          font-weight="700"
+          fill="#1E293B">Task<tspan fill="#635BDF">Flow</tspan></text>
+
+</svg>

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Вход — TaskFlow{% endblock %}
+
+{% block content %}
+
+<div class="auth-page">
+
+    <a href="/" class="auth-brand">
+        <img
+            src="{{ url_for('static', path='/images/logo.svg') }}"
+            alt="TaskFlow"
+        >
+    </a>
+
+    <div class="auth-card">
+
+        <div class="auth-heading">
+
+            <div class="auth-heading-icon">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14
+                             a2 2 0 0 1-2 2h-4"/>
+                    <path d="m10 17 5-5-5-5M15 12H3"/>
+                </svg>
+            </div>
+
+            <h1>С возвращением!</h1>
+
+            <p class="auth-subtitle">
+                Войди в аккаунт, чтобы продолжить работу
+            </p>
+
+        </div>
+
+        <form id="login-form" method="post" action="/auth/login">
+
+            <div class="form-group">
+                <label for="username">Имя пользователя</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Введите имя пользователя"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">Пароль</label>
+
+                <div class="password-field">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Введите пароль"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        data-target="password"
+                        aria-label="Показать пароль"
+                        aria-pressed="false"
+                    ></button>
+
+                </div>
+
+            </div>
+
+            <div id="form-message" role="status"></div>
+
+            <button type="submit" class="btn-primary">
+                Войти в аккаунт
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+            Нет аккаунта?
+            <a href="/register">Зарегистрироваться</a>
+        </p>
+
+    </div>
+
+    <a href="/" class="auth-back">
+        ← Вернуться на главную
+    </a>
+
+    <p class="copyright">© 2026 TaskFlow</p>
+
+</div>
+
+{% endblock %}

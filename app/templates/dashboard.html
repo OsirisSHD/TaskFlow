@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+
+{% block title %}Обзор — TaskFlow{% endblock %}
+
+{% block page_content %}
+
+<h1>Добро пожаловать, {{ user.username }}!</h1>
+
+<p class="dashboard-subtitle">
+    Управляй своими задачами и отслеживай прогресс.
+</p>
+
+<div id="dashboard-stats">
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <span class="stat-label">Всего задач</span>
+            <strong id="total-tasks" class="stat-value purple">—</strong>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">Активные</span>
+            <strong id="active-tasks" class="stat-value blue">—</strong>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">Выполненные</span>
+            <strong id="completed-tasks" class="stat-value green">—</strong>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">Просроченные</span>
+            <strong id="overdue-tasks" class="stat-value red">—</strong>
+        </div>
+
+    </div>
+
+    <section class="stats-panel">
+
+        <div class="panel-heading">
+            <h2>Прогресс выполнения</h2>
+            <strong id="completion-rate" class="purple">—</strong>
+        </div>
+
+        <div class="progress-track">
+            <div id="completion-bar" class="progress-fill"></div>
+        </div>
+
+        <p id="completion-text" class="muted-text">
+            Загрузка данных...
+        </p>
+
+    </section>
+
+    <section class="stats-panel">
+
+        <h2>Статусы задач</h2>
+
+        <div class="status-row">
+            <span>Ожидают выполнения</span>
+            <strong id="pending-tasks">—</strong>
+        </div>
+
+        <div class="status-row">
+            <span>В процессе</span>
+            <strong id="in-progress-tasks">—</strong>
+        </div>
+
+        <div class="status-row">
+            <span>Выполнены</span>
+            <strong id="completed-count">—</strong>
+        </div>
+
+    </section>
+
+    <section class="stats-panel">
+
+        <h2>Ближайшие задачи</h2>
+
+        <div id="upcoming-tasks">
+            Загрузка задач...
+        </div>
+
+    </section>
+
+    <p id="dashboard-message" role="status"></p>
+
+</div>
+
+{% endblock %}

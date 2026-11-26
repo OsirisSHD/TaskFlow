@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+
+            <a href="/cabinet" class="sidebar-logo">
+                <img
+                    src="{{ url_for('static', path='/images/logo.svg') }}"
+                    alt="TaskFlow"
+                    class="sidebar-logo-image"
+                >
+            </a>
+
+            <button
+                type="button"
+                id="mobile-menu-toggle"
+                class="mobile-menu-toggle"
+                aria-label="Открыть меню"
+                aria-expanded="false"
+                aria-controls="sidebar-menu"
+            >
+                <svg
+                    class="menu-open-icon"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                >
+                    <path d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+
+                <svg
+                    class="menu-close-icon"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                >
+                    <path d="M6 6l12 12M18 6L6 18"/>
+                </svg>
+            </button>
+
+        </div>
+
+        <div class="sidebar-menu" id="sidebar-menu">
+
+            <div class="sidebar-label">
+                УПРАВЛЕНИЕ
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="/cabinet"
+                   class="nav-link {% if request.url.path == '/cabinet' %}active{% endif %}">
+                    Обзор
+                </a>
+
+                <a href="/cabinet/tasks"
+                   class="nav-link {% if request.url.path == '/cabinet/tasks' %}active{% endif %}">
+                    Мои задачи
+                </a>
+
+                <a href="/cabinet/categories"
+                   class="nav-link {% if request.url.path == '/cabinet/categories' %}active{% endif %}">
+                    Категории
+                </a>
+
+                {% if user.role == "admin" %}
+
+                <a href="/cabinet/admin"
+                   class="nav-link {% if request.url.path == '/cabinet/admin' %}active{% endif %}">
+                    Администрирование
+                </a>
+
+                {% endif %}
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-user">
+                    <strong>{{ user.username }}</strong>
+
+                    <span>
+                        {% if user.role == "admin" %}
+                            Администратор
+                        {% else %}
+                            Пользователь
+                        {% endif %}
+                    </span>
+                </div>
+
+                <button
+                    type="button"
+                    id="logout-button"
+                    class="btn-logout"
+                >
+                    Выйти
+                </button>
+
+                <div id="logout-message" role="status"></div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <main class="app-content">
+
+        {% block page_content %}
+        {% endblock %}
+
+    </main>
+
+</div>
+
+{% endblock %}

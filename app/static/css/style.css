@@ -1,0 +1,3386 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fb;
+    color: #1e293b;
+}
+
+.welcome {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 24px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #635bdf;
+    margin-bottom: 24px;
+}
+
+.welcome h1 {
+    font-size: 42px;
+    margin-bottom: 16px;
+}
+
+.welcome p {
+    max-width: 500px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.status {
+    background-color: #dcfce7;
+    color: #15803d;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* Страницы регистрации и входа */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.auth-logo {
+    font-size: 32px;
+    font-weight: bold;
+    color: #635bdf;
+    text-decoration: none;
+    margin-bottom: 24px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.auth-card h1 {
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.auth-subtitle {
+    font-size: 14px;
+    color: #64748b;
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 28px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dbe1ea;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #635bdf;
+    box-shadow: 0 0 0 3px rgba(99, 91, 223, 0.12);
+}
+
+.btn-primary {
+    display: inline-block;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #635bdf;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    background: #5148cd;
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.auth-footer {
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+    margin-top: 24px;
+}
+
+.auth-footer a {
+    color: #635bdf;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.copyright {
+    margin-top: 24px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+#form-message:empty {
+    display: none;
+}
+
+#form-message {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.message-error {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.message-success {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+
+/* Личный кабинет */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 20px 40px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.dashboard-logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #635bdf;
+    text-decoration: none;
+}
+
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-logout {
+    padding: 10px 18px;
+    background: #ffffff;
+    color: #64748b;
+    border: 1px solid #dbe1ea;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-logout:hover {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+.dashboard-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+.dashboard-content h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.dashboard-subtitle {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.dashboard-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.dashboard-card h2 {
+    margin-bottom: 15px;
+}
+
+.dashboard-card p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.auth-status {
+    display: inline-block;
+    padding: 10px 16px;
+    background: #dcfce7;
+    color: #15803d;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+
+/* Основной интерфейс приложения */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.sidebar-logo {
+    color: #635bdf;
+    font-size: 28px;
+    font-weight: 700;
+    text-decoration: none;
+    margin-bottom: 40px;
+}
+
+.sidebar-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #94a3b8;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link {
+    display: block;
+    padding: 13px 16px;
+    border-radius: 8px;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.nav-link:hover {
+    background: #f1f5f9;
+    color: #635bdf;
+}
+
+.nav-link.active {
+    background: #eeecff;
+    color: #635bdf;
+    font-weight: 600;
+}
+
+.nav-disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.sidebar-user {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+.sidebar-user strong {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.sidebar-user span {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.sidebar-bottom .btn-logout {
+    width: 100%;
+}
+
+.app-content {
+    flex: 1;
+    min-width: 0;
+    padding: 36px;
+    background: #f2f5f9;
+}
+
+.app-content h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 700px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar-bottom {
+        margin-top: 24px;
+    }
+
+    .app-content {
+        padding: 20px;
+    }
+}
+
+
+/* Статистика личного кабинета */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+.stat-label {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.stat-value {
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.purple {
+    color: #635bdf;
+}
+
+.blue {
+    color: #2563eb;
+}
+
+.green {
+    color: #16a34a;
+}
+
+.red {
+    color: #dc2626;
+}
+
+.stats-panel {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+.stats-panel h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+    margin-bottom: 0;
+}
+
+.panel-heading strong {
+    font-size: 24px;
+}
+
+.progress-track {
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: #635bdf;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.muted-text {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 14px;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+}
+
+.status-row:last-child {
+    border-bottom: none;
+}
+
+.upcoming-item {
+    padding: 16px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.upcoming-item:last-child {
+    border-bottom: none;
+}
+
+.upcoming-item h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.upcoming-item p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+#dashboard-message {
+    color: #dc2626;
+    font-size: 14px;
+}
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Список задач */
+
+#tasks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.task-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 14px;
+    border-left: 4px solid #635bdf;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+.task-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.task-description {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 16px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.task-tag {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-in_progress {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-completed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.priority-low {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.priority-medium {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.priority-high {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.task-date {
+    margin-top: 16px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.task-card.completed {
+    border-left-color: #16a34a;
+}
+
+.task-card.completed h3 {
+    text-decoration: line-through;
+    color: #64748b;
+}
+
+#tasks-message {
+    color: #dc2626;
+    font-size: 14px;
+    margin-top: 16px;
+}
+
+
+/* Форма создания задачи */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.page-heading h1 {
+    margin-bottom: 0;
+}
+
+.btn-add {
+    background: #635bdf;
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-add:hover {
+    background: #5148c9;
+}
+
+.btn-add:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: #ffffff;
+    color: #64748b;
+    border: 1px solid #dbe1ea;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: #f1f5f9;
+}
+
+.task-form-panel {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.task-form-panel h2 {
+    font-size: 20px;
+    margin-bottom: 24px;
+}
+
+.task-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.task-form-group label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.task-form-group input,
+.task-form-group textarea,
+.task-form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dbe1ea;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #ffffff;
+    color: #1e293b;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.task-form-group input:focus,
+.task-form-group textarea:focus,
+.task-form-group select:focus {
+    border-color: #635bdf;
+    box-shadow: 0 0 0 3px rgba(99, 91, 223, 0.1);
+}
+
+.task-form-group textarea {
+    resize: vertical;
+}
+
+.task-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+}
+
+.task-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+#task-form-message {
+    color: #dc2626;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+@media (max-width: 600px) {
+    .task-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .task-form-panel {
+        padding: 20px;
+    }
+}
+
+/* Действия с задачами */
+
+.task-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.btn-edit {
+    background: #ffffff;
+    color: #635bdf;
+    border: 1px solid #dbe1ea;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-edit:hover {
+    background: #eeecff;
+    border-color: #635bdf;
+}
+
+
+/* Кнопка завершения задачи */
+
+.btn-complete {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-complete:hover {
+    background: #bbf7d0;
+    border-color: #16a34a;
+}
+
+.btn-complete:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* Кнопка удаления задачи */
+
+.btn-delete {
+    background: #ffffff;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-delete:hover {
+    background: #fee2e2;
+    border-color: #dc2626;
+}
+
+.btn-delete:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* Модальное окно подтверждения удаления */
+
+.delete-modal {
+    width: 440px;
+    max-width: calc(100% - 32px);
+    max-height: calc(100vh - 32px);
+    padding: 28px;
+    border: none;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #1e293b;
+    box-sizing: border-box;
+    margin: auto;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+}
+
+.delete-modal[open] {
+    animation: modal-appear 0.2s ease-out;
+}
+
+.delete-modal::backdrop {
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+.delete-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 22px;
+}
+
+.delete-modal-icon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fee2e2;
+    color: #dc2626;
+    border-radius: 50%;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    color: #1e293b;
+}
+
+.delete-modal h2 {
+    font-size: 23px;
+    margin-bottom: 14px;
+}
+
+.delete-modal-description {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+.delete-modal-description strong {
+    color: #1e293b;
+}
+
+.delete-modal-warning {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 14px;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.delete-modal-actions {
+    display: flex;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.delete-modal-actions button {
+    flex: 1;
+}
+
+.btn-danger {
+    background: #dc2626;
+    color: #ffffff;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+.btn-danger:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@keyframes modal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .delete-modal[open] {
+        animation: none;
+    }
+}
+
+/* Фокус кнопок модального окна */
+
+.delete-modal button:focus-visible {
+    outline: 2px solid #635bdf;
+    outline-offset: 3px;
+}
+
+/* Панель поиска и фильтрации задач */
+
+.task-filters-panel {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.task-filters-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.task-filters-grid .task-form-group {
+    min-width: 0;
+}
+
+.task-filters-panel input,
+.task-filters-panel select {
+    background-color: #ffffff;
+    min-width: 0;
+}
+
+.task-filters-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Адаптивность панели фильтрации */
+
+@media (max-width: 1100px) {
+    .task-filters-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .task-filters-panel {
+        padding: 16px;
+    }
+
+    .task-filters-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .task-filters-actions {
+        flex-direction: column;
+    }
+
+    .task-filters-actions button {
+        width: 100%;
+    }
+}
+
+/* Категория на карточке задачи */
+
+.task-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background-color: #eeecff;
+    color: #635bdf;
+}
+
+.task-category::before {
+    content: "";
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    background-color: currentColor;
+
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+}
+
+.task-category.no-category {
+    background-color: #f1f5f9;
+    color: #64748b;
+}
+
+.task-meta {
+    flex-wrap: wrap;
+}
+
+/* Страница категорий */
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.categories-grid > .muted-text {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 1200px) {
+    .categories-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Карточки категорий */
+
+.category-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 24px;
+    min-width: 0;
+    border: 1px solid #e8edf3;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.category-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.category-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+}
+
+.category-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.category-card h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: #1e293b;
+    overflow-wrap: anywhere;
+}
+
+.category-card-description {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0 0 20px;
+}
+
+.category-actions {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.category-actions button {
+    flex: 1;
+}
+
+.category-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-add:focus-visible {
+    outline: 2px solid #635bdf;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .category-card {
+        transition: none;
+    }
+
+    .category-card:hover {
+        transform: none;
+    }
+}
+
+/* Форма создания категории */
+
+.category-form-hint {
+    font-size: 13px;
+    color: #64748b;
+}
+
+#category-form-message {
+    color: #dc2626;
+    font-size: 14px;
+}
+
+#category-form-message:empty {
+    display: none;
+}
+
+#category-form-panel[hidden] {
+    display: none;
+}
+
+/* Предупреждение при удалении категории */
+
+.category-delete-notice {
+    padding: 14px;
+    margin: 16px 0;
+    border: 1px solid #fed7aa;
+    border-radius: 8px;
+    background-color: #fff7ed;
+    color: #9a3412;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#categories-message {
+    color: #dc2626;
+    font-size: 14px;
+    margin-top: 16px;
+}
+
+#categories-message:empty {
+    display: none;
+}
+
+/* Статистика категорий */
+
+.category-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.category-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    border-radius: 10px;
+    background-color: #f8fafc;
+}
+
+.category-stat span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.category-stat strong {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.category-stat .category-completed-value {
+    color: #16a34a;
+}
+
+/* Прогресс выполнения категории */
+
+.category-progress {
+    margin-bottom: 22px;
+}
+
+.category-progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.category-progress-track {
+    width: 100%;
+    height: 8px;
+    background-color: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.category-progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .category-progress-fill {
+        transition: none;
+    }
+}
+
+/* Переход к задачам категории */
+
+.category-view-tasks {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px;
+    margin-bottom: 18px;
+
+    border-radius: 8px;
+
+    background-color: #eeecff;
+    color: #635bdf;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: background-color 0.2s;
+}
+
+.category-view-tasks:hover {
+    background-color: #e0dcff;
+}
+
+.category-view-tasks span {
+    font-size: 18px;
+    transition: transform 0.2s;
+}
+
+.category-view-tasks:hover span {
+    transform: translateX(4px);
+}
+
+.category-view-tasks:focus-visible {
+    outline: 2px solid #635bdf;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .category-view-tasks,
+    .category-view-tasks span {
+        transition: none;
+    }
+
+    .category-view-tasks:hover span {
+        transform: none;
+    }
+}
+
+/* Панель администратора */
+
+.admin-page-badge {
+    padding: 8px 14px;
+    border-radius: 8px;
+    background-color: #eeecff;
+    color: #635bdf;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-welcome {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px;
+    margin-bottom: 24px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+}
+
+.admin-welcome-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background-color: #eeecff;
+    color: #635bdf;
+}
+
+.admin-welcome h2 {
+    margin: 0 0 6px;
+    color: #1e293b;
+    font-size: 20px;
+}
+
+.admin-welcome p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.admin-users-panel {
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+}
+
+.admin-users-panel h2 {
+    margin: 0 0 22px;
+    font-size: 20px;
+    color: #1e293b;
+}
+
+#admin-users-message {
+    color: #dc2626;
+    font-size: 14px;
+}
+
+#admin-users-message:empty {
+    display: none;
+}
+
+/* Таблица пользователей администратора */
+
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-users-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.admin-users-table th {
+    padding: 14px 16px;
+    background-color: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-users-table td {
+    padding: 16px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #1e293b;
+    vertical-align: middle;
+}
+
+.admin-users-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.admin-user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #eeecff;
+    color: #635bdf;
+    font-weight: 600;
+}
+
+.admin-users-table .admin-user-id,
+.admin-users-table .admin-user-email,
+.admin-users-table .admin-user-date {
+    color: #64748b;
+}
+
+.admin-user-date {
+    white-space: nowrap;
+}
+
+.admin-role-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.role-admin {
+    background-color: #eeecff;
+    color: #635bdf;
+}
+
+.role-user {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.admin-users-total {
+    margin: 18px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Улучшенное оформление таблицы пользователей */
+
+.admin-users-table th {
+    padding: 12px 10px;
+}
+
+.admin-users-table td {
+    padding: 14px 10px;
+}
+
+.admin-user-info {
+    gap: 8px;
+}
+
+.admin-user-avatar {
+    width: 32px;
+    height: 32px;
+}
+
+.admin-user-info strong,
+.admin-user-email {
+    overflow-wrap: anywhere;
+}
+
+.admin-role-badge {
+    padding: 6px 8px;
+    font-size: 11px;
+}
+
+.role-user {
+    background-color: #e0edff;
+    color: #2563eb;
+}
+
+.admin-users-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-users-table tbody tr.admin-current-user {
+    background-color: #f7f5ff;
+}
+
+.admin-current-user .admin-user-avatar {
+    background-color: #635bdf;
+    color: #ffffff;
+}
+
+.admin-user-self {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 400;
+    color: #635bdf;
+}
+
+.admin-table-wrapper {
+    border-radius: 8px;
+}
+
+/* ========================================
+   Общая статистика администратора
+   ======================================== */
+
+   .admin-stats-section {
+    margin: 26px 0;
+}
+
+.admin-stats-heading {
+    margin: 0 0 18px;
+    font-size: 20px;
+    color: #1e293b;
+}
+
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.admin-stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 22px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.admin-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background-color: var(--stat-bg);
+    color: var(--stat-color);
+}
+
+.admin-stat-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.admin-stat-label {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.admin-stat-value {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--stat-color);
+    line-height: 1.2;
+}
+
+/* Цвета карточек */
+
+.admin-stat-card.stat-purple {
+    --stat-color: #635bdf;
+    --stat-bg: #eeecff;
+}
+
+.admin-stat-card.stat-blue {
+    --stat-color: #2563eb;
+    --stat-bg: #dbeafe;
+}
+
+.admin-stat-card.stat-cyan {
+    --stat-color: #0891b2;
+    --stat-bg: #cffafe;
+}
+
+.admin-stat-card.stat-orange {
+    --stat-color: #ea580c;
+    --stat-bg: #ffedd5;
+}
+
+.admin-stat-card.stat-green {
+    --stat-color: #16a34a;
+    --stat-bg: #dcfce7;
+}
+
+.admin-stat-card.stat-violet {
+    --stat-color: #9333ea;
+    --stat-bg: #f3e8ff;
+}
+
+#admin-stats-message {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+#admin-stats-message:empty {
+    display: none;
+}
+
+/* Адаптивность карточек */
+
+@media (max-width: 1100px) {
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   Финальное оформление панели администратора
+   ======================================== */
+
+   .admin-welcome-card,
+   .admin-users-card {
+       background: #ffffff;
+       border: 1px solid #e2e8f0;
+       border-radius: 14px;
+       padding: 24px;
+       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+   }
+   
+   .admin-welcome-card {
+       display: flex;
+       align-items: center;
+       gap: 18px;
+       margin-bottom: 28px;
+   }
+   
+   .admin-welcome-icon {
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       width: 56px;
+       height: 56px;
+       flex-shrink: 0;
+       background: #eeecff;
+       color: #635bdf;
+       border-radius: 14px;
+   }
+   
+   .admin-welcome-card h2 {
+       margin: 0 0 6px;
+       font-size: 20px;
+       color: #1e293b;
+   }
+   
+   .admin-welcome-card p {
+       margin: 0;
+       font-size: 14px;
+       color: #64748b;
+   }
+   
+   .admin-stats-section {
+       margin-bottom: 28px;
+   }
+   
+   .admin-users-card {
+       min-width: 0;
+   }
+   
+   .admin-users-card h2 {
+       margin: 0 0 20px;
+       font-size: 20px;
+       color: #1e293b;
+   }
+   
+   #admin-users-list {
+       overflow-x: auto;
+   }
+   
+   #admin-stats-message:empty,
+   #admin-users-message:empty {
+       display: none;
+   }
+
+   /* ========================================
+   Фирменный логотип в боковом меню
+   ======================================== */
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.sidebar-logo-image {
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    transition: opacity 0.2s ease;
+}
+
+.sidebar-logo:hover .sidebar-logo-image {
+    opacity: 0.85;
+}
+
+/* ========================================
+   Главная страница TaskFlow
+   ======================================== */
+
+   .landing-page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #f0f3f8;
+    color: #1e293b;
+    box-sizing: border-box;
+}
+
+.landing-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 6%;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.landing-logo {
+    display: block;
+    width: 180px;
+    height: auto;
+}
+
+.landing-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.landing-login {
+    color: #635bdf;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.landing-nav a,
+.landing-actions a {
+    text-decoration: none;
+}
+
+.landing-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 24px;
+    box-sizing: border-box;
+}
+
+.landing-hero {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 60px;
+}
+
+.landing-hero-icon {
+    display: block;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 24px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(99, 91, 223, 0.2);
+}
+
+.landing-slogan {
+    color: #635bdf;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.landing-hero h1 {
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin: 0 0 24px;
+    color: #1e293b;
+}
+
+.landing-hero h1 span {
+    color: #635bdf;
+}
+
+.landing-description {
+    max-width: 580px;
+    margin: 0 auto 30px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #64748b;
+}
+
+.landing-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.landing-actions a {
+    padding: 14px 26px;
+    font-size: 15px;
+    border-radius: 10px;
+}
+
+.landing-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.landing-feature-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 30px 24px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.landing-feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.landing-feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    margin: 0 auto 20px;
+}
+
+.landing-feature-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.landing-feature-icon.feature-purple {
+    background: #eeecff;
+    color: #635bdf;
+}
+
+.landing-feature-icon.feature-blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.landing-feature-icon.feature-green {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.landing-feature-card h3 {
+    font-size: 18px;
+    margin: 0 0 12px;
+    color: #1e293b;
+}
+
+.landing-feature-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #64748b;
+    margin: 0;
+}
+
+.landing-footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Адаптация главной страницы */
+
+@media (max-width: 768px) {
+
+    .landing-header {
+        padding: 16px;
+    }
+
+    .landing-logo {
+        width: 135px;
+    }
+
+    .landing-nav {
+        gap: 12px;
+    }
+
+    .landing-main {
+        padding: 40px 20px;
+    }
+
+    .landing-features {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .landing-hero {
+        margin-bottom: 40px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .landing-feature-card {
+        transition: none;
+    }
+
+    .landing-feature-card:hover {
+        transform: none;
+    }
+
+}
+
+/* ========================================
+   Вход и регистрация TaskFlow
+   ======================================== */
+
+   .auth-page {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    box-sizing: border-box;
+    background: radial-gradient(
+        ellipse at top,
+        #e7e4ff 0%,
+        #f0f3f8 55%
+    );
+}
+
+.auth-brand {
+    display: block;
+    margin-bottom: 28px;
+}
+
+.auth-brand img {
+    display: block;
+    width: 190px;
+    height: auto;
+}
+
+.auth-page .auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 32px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.07);
+}
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.auth-heading-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    border-radius: 16px;
+    background: #eeecff;
+    color: #635bdf;
+}
+
+.auth-heading-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.auth-heading h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 10px;
+}
+
+.auth-heading .auth-subtitle {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #64748b;
+    margin: 0;
+}
+
+.auth-page .form-group {
+    margin-bottom: 18px;
+}
+
+.auth-page .form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.auth-page .form-group input {
+    width: 100%;
+    padding: 13px 14px;
+    box-sizing: border-box;
+    border: 1px solid #dbe1ea;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 14px;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.auth-page .form-group input:focus {
+    outline: none;
+    border-color: #635bdf;
+    box-shadow: 0 0 0 3px rgba(99, 91, 223, 0.12);
+}
+
+.auth-page .form-group input::placeholder {
+    color: #94a3b8;
+}
+
+/* Показать и скрыть пароль */
+
+.password-field {
+    position: relative;
+    width: 100%;
+}
+
+.auth-page .password-field input {
+    padding-right: 48px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+}
+
+.password-toggle svg {
+    width: 19px;
+    height: 19px;
+}
+
+.password-toggle:hover {
+    background: #eeecff;
+    color: #635bdf;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #635bdf;
+    outline-offset: 2px;
+}
+
+.auth-hint {
+    display: block;
+    margin-top: 7px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Кнопка отправки формы */
+
+.auth-page .btn-primary {
+    width: 100%;
+    padding: 14px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    background: #635bdf;
+    color: #ffffff;
+    transition: background 0.2s;
+}
+
+.auth-page .btn-primary:hover {
+    background: #5149cc;
+}
+
+.auth-page .auth-footer {
+    text-align: center;
+    margin: 24px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.auth-page .auth-footer a {
+    color: #635bdf;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-page .auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Возвращение на главную */
+
+.auth-back {
+    margin-top: 24px;
+    color: #64748b;
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.auth-back:hover {
+    color: #635bdf;
+}
+
+.auth-page .copyright {
+    margin: 22px 0 0;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+/* Мобильная адаптация */
+
+@media (max-width: 480px) {
+
+    .auth-page {
+        padding: 24px 16px;
+    }
+
+    .auth-page .auth-card {
+        padding: 24px;
+    }
+
+    .auth-brand img {
+        width: 165px;
+    }
+
+    .auth-heading h1 {
+        font-size: 23px;
+    }
+
+}
+
+/* ========================================
+   Мобильное меню
+======================================== */
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.mobile-menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid #dbe1ea;
+    border-radius: 10px;
+    color: #635bdf;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.mobile-menu-toggle:focus-visible {
+    outline: 2px solid #635bdf;
+    outline-offset: 3px;
+}
+
+.mobile-menu-toggle .menu-close-icon {
+    display: none;
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .menu-open-icon {
+    display: none;
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .menu-close-icon {
+    display: block;
+}
+
+
+/* Мобильные устройства */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 16px 20px;
+        position: relative;
+        box-sizing: border-box;
+        border-right: none;
+        border-bottom: 1px solid #dbe1ea;
+        gap: 0;
+    }
+
+    .sidebar-header {
+        width: 100%;
+    }
+
+    .sidebar-logo {
+        margin: 0;
+        padding: 0;
+    }
+
+    .sidebar-logo-image {
+        width: 150px;
+        max-width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+    }
+
+    .sidebar-menu {
+        display: none;
+        width: 100%;
+    }
+
+    .sidebar-menu.is-open {
+        display: flex;
+        padding-top: 24px;
+    }
+
+    .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 20px;
+        padding-top: 16px;
+    }
+
+    .sidebar-user {
+        margin-bottom: 12px;
+    }
+
+    .btn-logout {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   Адаптация страницы обзора
+======================================== */
+
+@media (max-width: 768px) {
+
+    .app-content {
+        min-width: 0;
+    }
+
+    .app-content > h1 {
+        font-size: 24px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .dashboard-subtitle {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    #dashboard-stats {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #dashboard-stats .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    #dashboard-stats .stat-card {
+        min-width: 0;
+        padding: 18px;
+    }
+
+    #dashboard-stats .stat-label {
+        font-size: 12px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    #dashboard-stats .stat-value {
+        font-size: 28px;
+    }
+
+    #dashboard-stats .stats-panel {
+        min-width: 0;
+        padding: 18px;
+    }
+
+    #dashboard-stats .stats-panel h2 {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+    #dashboard-stats .panel-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    #completion-rate {
+        font-size: 22px;
+        flex-shrink: 0;
+    }
+
+    #dashboard-stats .status-row {
+        gap: 12px;
+        font-size: 13px;
+    }
+
+    #upcoming-tasks {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+
+/* Компактные смартфоны */
+
+@media (max-width: 380px) {
+
+    .app-content > h1 {
+        font-size: 22px;
+    }
+
+    #dashboard-stats .stat-card {
+        padding: 14px;
+    }
+
+    #dashboard-stats .stat-value {
+        font-size: 26px;
+    }
+
+    #dashboard-stats .stats-panel {
+        padding: 14px;
+    }
+
+    #dashboard-stats .stats-panel h2 {
+        font-size: 15px;
+    }
+
+    #completion-rate {
+        font-size: 20px;
+    }
+}
+
+/* ========================================
+   Адаптация страницы "Мои задачи"
+======================================== */
+
+@media (max-width: 768px) {
+
+    /* Заголовок страницы */
+
+    .page-heading:has(#new-task-button) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    #new-task-button {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    /* Панель фильтрации */
+
+    .task-filters-panel {
+        padding: 16px;
+        min-width: 0;
+    }
+
+    .task-filters-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .task-filters-grid .task-form-group {
+        min-width: 0;
+        margin-bottom: 0;
+    }
+
+    .task-filters-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .task-filters-actions button {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    /* Форма создания и редактирования */
+
+    .task-form-panel {
+        padding: 18px;
+        min-width: 0;
+    }
+
+    .task-form-panel h2 {
+        font-size: 20px;
+        line-height: 1.4;
+    }
+
+    .task-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .task-form-group {
+        min-width: 0;
+    }
+
+    .task-form-group input,
+    .task-form-group textarea,
+    .task-form-group select {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+        font-size: 16px;
+    }
+
+    .task-form-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .task-form-actions button {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    /* Карточки задач */
+
+    #tasks-list {
+        min-width: 0;
+    }
+
+    .task-card {
+        padding: 18px;
+        min-width: 0;
+    }
+
+    .task-card h3 {
+        font-size: 17px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .task-description {
+        font-size: 14px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .task-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .task-meta > * {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .task-date {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Кнопки управления задачами */
+
+    .task-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .task-actions button {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        font-size: 13px;
+        padding: 10px 6px;
+    }
+
+    .task-actions .btn-complete {
+        grid-column: 1 / -1;
+    }
+
+    /* Модальное окно удаления */
+
+    #delete-task-modal {
+        width: calc(100% - 32px);
+        max-width: 440px;
+        max-height: calc(100dvh - 32px);
+        box-sizing: border-box;
+        padding: 22px;
+        overflow-y: auto;
+    }
+
+    #delete-task-modal h2 {
+        font-size: 21px;
+    }
+
+    #delete-task-modal .delete-modal-description {
+        font-size: 14px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    #delete-task-modal .delete-modal-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    #delete-task-modal .delete-modal-actions button {
+        width: 100%;
+        min-height: 44px;
+    }
+}
+
+
+/* Компактные смартфоны */
+
+@media (max-width: 380px) {
+
+    .task-filters-panel,
+    .task-form-panel,
+    .task-card {
+        padding: 14px;
+    }
+
+    .task-filters-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .task-form-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .task-card h3 {
+        font-size: 16px;
+    }
+
+    .task-actions button {
+        font-size: 12px;
+    }
+}
+
+/* ========================================
+   Адаптация страницы "Категории"
+======================================== */
+
+@media (max-width: 768px) {
+
+    /* Заголовок страницы */
+
+    .page-heading:has(#new-category-button) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    #new-category-button {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    /* Сетка категорий */
+
+    #categories-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        min-width: 0;
+    }
+
+    #categories-list > * {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
+
+    /* Карточки категорий */
+
+    #categories-list .category-card {
+        padding: 18px;
+    }
+
+    #categories-list h3 {
+        font-size: 18px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    #categories-list button {
+        min-height: 44px;
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    /* Форма создания категории */
+
+    #category-form-panel {
+        padding: 18px;
+        min-width: 0;
+    }
+
+    #category-form-heading {
+        font-size: 20px;
+        line-height: 1.4;
+    }
+
+    .category-form-hint {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    /* Модальное окно удаления */
+
+    #delete-category-modal {
+        width: calc(100% - 32px);
+        max-width: 440px;
+        max-height: calc(100dvh - 32px);
+        box-sizing: border-box;
+        padding: 22px;
+        overflow-y: auto;
+    }
+
+    #delete-category-modal h2 {
+        font-size: 21px;
+    }
+
+    #delete-category-modal .delete-modal-description {
+        font-size: 14px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .category-delete-notice {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    #delete-category-modal .delete-modal-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    #delete-category-modal .delete-modal-actions button {
+        width: 100%;
+        min-height: 44px;
+    }
+}
+
+
+/* Смартфоны */
+
+@media (max-width: 600px) {
+
+    #categories-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+}
+
+
+/* Компактные смартфоны */
+
+@media (max-width: 380px) {
+
+    #categories-list .category-card {
+        padding: 14px;
+    }
+
+    #category-form-panel {
+        padding: 14px;
+    }
+
+    #categories-list h3 {
+        font-size: 16px;
+    }
+}
+
+/* ========================================
+   Адаптация панели администратора
+======================================== */
+
+@media (max-width: 768px) {
+
+    /* Заголовок страницы */
+
+    .page-heading:has(.admin-role-badge) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .page-heading:has(.admin-role-badge) h1 {
+        font-size: 24px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+        max-width: 100%;
+    }
+
+    .admin-role-badge {
+        font-size: 12px;
+    }
+
+    /* Приветственная карточка */
+
+    .admin-welcome-card {
+        padding: 18px;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .admin-welcome-icon {
+        flex-shrink: 0;
+    }
+
+    .admin-welcome-card > div {
+        min-width: 0;
+    }
+
+    .admin-welcome-card h2 {
+        font-size: 18px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .admin-welcome-card p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    /* Общая статистика */
+
+    .admin-stats-section {
+        min-width: 0;
+    }
+
+    .admin-stats-heading {
+        font-size: 20px;
+    }
+
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .admin-stat-card {
+        padding: 16px;
+        min-width: 0;
+    }
+
+    .admin-stat-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .admin-stat-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .admin-stat-label {
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .admin-stat-value {
+        font-size: 28px;
+    }
+
+    /* Таблица пользователей */
+
+    .admin-users-card {
+        padding: 18px;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .admin-users-card h2 {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    #admin-users-list {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        padding-bottom: 8px;
+    }
+
+    #admin-users-list table {
+        width: 100%;
+        min-width: 650px;
+    }
+
+    #admin-users-list th,
+    #admin-users-list td {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    #admin-users-list td {
+        overflow-wrap: anywhere;
+    }
+
+    #admin-users-list::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    #admin-users-list::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 10px;
+    }
+
+    #admin-users-list::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+    }
+}
+
+
+/* Компактные смартфоны */
+
+@media (max-width: 380px) {
+
+    .page-heading:has(.admin-role-badge) h1 {
+        font-size: 21px;
+    }
+
+    .admin-welcome-card,
+    .admin-users-card {
+        padding: 14px;
+    }
+
+    .admin-welcome-card h2 {
+        font-size: 16px;
+    }
+
+    .admin-stat-card {
+        padding: 12px;
+    }
+
+    .admin-stat-value {
+        font-size: 26px;
+    }
+
+    .admin-stats-grid {
+        gap: 10px;
+    }
+}
+
+/* ========================================
+   Адаптация главной страницы
+======================================== */
+
+@media (max-width: 768px) {
+
+    /* Общий контейнер */
+
+    .landing-page {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    /* Шапка сайта */
+
+    .landing-header {
+        padding: 16px 20px;
+        gap: 12px;
+        box-sizing: border-box;
+    }
+
+    .landing-logo {
+        width: 140px;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .landing-nav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .landing-nav a {
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .landing-nav .btn-add {
+        padding: 10px 14px;
+    }
+
+    /* Основная часть */
+
+    .landing-main {
+        width: 100%;
+        padding: 0 20px;
+        box-sizing: border-box;
+    }
+
+    .landing-hero {
+        padding: 48px 0 36px;
+        text-align: center;
+    }
+
+    .landing-hero-icon {
+        width: 76px;
+        height: 76px;
+    }
+
+    .landing-slogan {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .landing-hero h1 {
+        font-size: clamp(24px, 7vw, 42px);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .landing-description {
+        font-size: 15px;
+        line-height: 1.7;
+        max-width: 480px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Основные кнопки */
+
+    .landing-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        width: 100%;
+        max-width: 360px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .landing-actions a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 48px;
+        box-sizing: border-box;
+        text-align: center;
+        font-size: 15px;
+    }
+
+    /* Карточки преимуществ */
+
+    .landing-features {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .landing-feature-card {
+        min-width: 0;
+        padding: 22px;
+    }
+
+    .landing-feature-card h3 {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    .landing-feature-card p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* Подвал сайта */
+
+    .landing-footer {
+        padding: 24px 16px;
+        font-size: 12px;
+        line-height: 1.6;
+        text-align: center;
+    }
+}
+
+
+/* Компактные смартфоны */
+
+@media (max-width: 380px) {
+
+    .landing-header {
+        padding: 14px 12px;
+        gap: 8px;
+    }
+
+    .landing-logo {
+        width: 112px;
+    }
+
+    .landing-nav {
+        gap: 8px;
+    }
+
+    .landing-nav a {
+        font-size: 12px;
+    }
+
+    .landing-nav .btn-add {
+        padding: 9px 10px;
+    }
+
+    .landing-main {
+        padding: 0 16px;
+    }
+
+    .landing-hero {
+        padding-top: 36px;
+    }
+
+    .landing-hero-icon {
+        width: 64px;
+        height: 64px;
+    }
+
+    .landing-description {
+        font-size: 14px;
+    }
+
+    .landing-feature-card {
+        padding: 18px;
+    }
+}
+
+/* ========================================
+   Адаптация входа и регистрации
+======================================== */
+
+@media (max-width: 768px) {
+
+    /* Общий контейнер */
+
+    .auth-page {
+        width: 100%;
+        min-height: 100dvh;
+        height: auto;
+        padding: 28px 20px;
+        box-sizing: border-box;
+        justify-content: flex-start;
+    }
+
+    /* Логотип */
+
+    .auth-brand {
+        margin-bottom: 24px;
+    }
+
+    .auth-brand img {
+        width: 160px;
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Карточка авторизации */
+
+    .auth-card {
+        width: 100%;
+        max-width: 440px;
+        min-width: 0;
+        padding: 26px;
+        box-sizing: border-box;
+        border-radius: 20px;
+    }
+
+    /* Заголовок формы */
+
+    .auth-heading {
+        margin-bottom: 24px;
+    }
+
+    .auth-heading-icon {
+        width: 52px;
+        height: 52px;
+    }
+
+    .auth-heading-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .auth-heading h1 {
+        font-size: 26px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .auth-subtitle {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    /* Поля формы */
+
+    .auth-card .form-group {
+        min-width: 0;
+        margin-bottom: 18px;
+    }
+
+    .auth-card .form-group label {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .auth-card input {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        min-height: 48px;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+
+    .auth-card input::placeholder {
+        font-size: 13px;
+    }
+
+    /* Поле пароля */
+
+    .auth-card .password-field {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .auth-card .password-field input {
+        padding-right: 52px;
+    }
+
+    .auth-card .password-toggle {
+        position: absolute;
+        top: 50%;
+        right: 4px;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .auth-card .password-toggle svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Подсказки и сообщения */
+
+    .auth-hint {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .auth-card #form-message {
+        font-size: 13px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    /* Кнопка отправки формы */
+
+    .auth-card .btn-primary {
+        width: 100%;
+        min-height: 48px;
+        font-size: 15px;
+        box-sizing: border-box;
+    }
+
+    /* Нижняя часть страницы */
+
+    .auth-footer {
+        font-size: 13px;
+        line-height: 1.7;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .auth-back {
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .auth-page .copyright {
+        font-size: 12px;
+        text-align: center;
+    }
+}
+
+
+/* Компактные смартфоны */
+
+@media (max-width: 380px) {
+
+    .auth-page {
+        padding: 20px 14px;
+    }
+
+    .auth-brand {
+        margin-bottom: 20px;
+    }
+
+    .auth-brand img {
+        width: 140px;
+    }
+
+    .auth-card {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .auth-heading h1 {
+        font-size: 23px;
+    }
+
+    .auth-subtitle {
+        font-size: 13px;
+    }
+
+    .auth-card .form-group {
+        margin-bottom: 16px;
+    }
+
+    .auth-heading-icon {
+        width: 46px;
+        height: 46px;
+    }
+}

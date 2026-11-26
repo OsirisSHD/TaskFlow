@@ -1,0 +1,258 @@
+{% extends "layout.html" %}
+
+{% block title %}Администрирование — TaskFlow{% endblock %}
+
+{% block page_content %}
+
+<div class="page-heading">
+
+    <h1>Администрирование</h1>
+
+    <span class="admin-role-badge role-admin">
+        Администратор
+    </span>
+
+</div>
+
+<p class="dashboard-subtitle">
+    Управляй пользователями и контролируй работу системы.
+</p>
+
+
+<!-- Панель администратора -->
+
+<div class="admin-welcome-card">
+
+    <div class="admin-welcome-icon">
+
+        <svg viewBox="0 0 24 24"
+             width="28"
+             height="28"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+            <path d="m9 12 2 2 4-4"/>
+
+        </svg>
+
+    </div>
+
+    <div>
+
+        <h2>Панель администратора</h2>
+
+        <p>Управление системой TaskFlow</p>
+
+    </div>
+
+</div>
+
+
+<!-- Общая статистика системы -->
+
+<section class="admin-stats-section">
+
+    <h2 class="admin-stats-heading">
+        Общая статистика
+    </h2>
+
+    <div class="admin-stats-grid">
+
+        <!-- Всего пользователей -->
+
+        <article class="admin-stat-card stat-purple">
+
+            <div class="admin-stat-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8">
+
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+
+                </svg>
+
+            </div>
+
+            <span class="admin-stat-label">
+                Всего пользователей
+            </span>
+
+            <strong id="admin-total-users"
+                    class="admin-stat-value">—</strong>
+
+        </article>
+
+
+        <!-- Администраторы -->
+
+        <article class="admin-stat-card stat-blue">
+
+            <div class="admin-stat-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8">
+
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                    <path d="m9 12 2 2 4-4"/>
+
+                </svg>
+
+            </div>
+
+            <span class="admin-stat-label">
+                Администраторы
+            </span>
+
+            <strong id="admin-total-admins"
+                    class="admin-stat-value">—</strong>
+
+        </article>
+
+
+        <!-- Обычные пользователи -->
+
+        <article class="admin-stat-card stat-cyan">
+
+            <div class="admin-stat-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8">
+
+                    <circle cx="12" cy="7" r="4"/>
+                    <path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>
+
+                </svg>
+
+            </div>
+
+            <span class="admin-stat-label">
+                Обычные пользователи
+            </span>
+
+            <strong id="admin-regular-users"
+                    class="admin-stat-value">—</strong>
+
+        </article>
+
+
+        <!-- Всего задач -->
+
+        <article class="admin-stat-card stat-orange">
+
+            <div class="admin-stat-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8">
+
+                    <rect x="3" y="3" width="18" height="18" rx="3"/>
+                    <path d="M8 8h8M8 12h8M8 16h5"/>
+
+                </svg>
+
+            </div>
+
+            <span class="admin-stat-label">
+                Всего задач
+            </span>
+
+            <strong id="admin-total-tasks"
+                    class="admin-stat-value">—</strong>
+
+        </article>
+
+
+        <!-- Выполненные задачи -->
+
+        <article class="admin-stat-card stat-green">
+
+            <div class="admin-stat-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8">
+
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="m8 12 3 3 5-6"/>
+
+                </svg>
+
+            </div>
+
+            <span class="admin-stat-label">
+                Выполнено задач
+            </span>
+
+            <strong id="admin-completed-tasks"
+                    class="admin-stat-value">—</strong>
+
+        </article>
+
+
+        <!-- Всего категорий -->
+
+        <article class="admin-stat-card stat-violet">
+
+            <div class="admin-stat-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8">
+
+                    <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+
+                </svg>
+
+            </div>
+
+            <span class="admin-stat-label">
+                Всего категорий
+            </span>
+
+            <strong id="admin-total-categories"
+                    class="admin-stat-value">—</strong>
+
+        </article>
+
+    </div>
+
+    <p id="admin-stats-message" role="status"></p>
+
+</section>
+
+
+<!-- Пользователи системы -->
+
+<section class="admin-users-card">
+
+    <h2>Пользователи системы</h2>
+
+    <div id="admin-users-list"
+         data-current-user-id="{{ user.id }}">
+
+        <p class="muted-text">
+            Загрузка пользователей...
+        </p>
+
+    </div>
+
+    <p id="admin-users-message" role="status"></p>
+
+</section>
+
+{% endblock %}

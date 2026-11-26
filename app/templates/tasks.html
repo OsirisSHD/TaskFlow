@@ -1,0 +1,270 @@
+{% extends "layout.html" %}
+
+{% block title %}Мои задачи — TaskFlow{% endblock %}
+
+{% block page_content %}
+
+<div class="page-heading">
+
+    <h1>Мои задачи</h1>
+
+    <button id="new-task-button" class="btn-add" type="button">
+        + Новая задача
+    </button>
+
+</div>
+
+<p class="dashboard-subtitle">
+    Создавай задачи и управляй своими планами.
+</p>
+
+<section id="task-form-panel" class="task-form-panel" hidden>
+
+    <h2 id="task-form-heading">Создание задачи</h2>
+
+    <form id="task-create-form" method="post">
+
+        <div class="task-form-group">
+
+            <label for="task-title">Название задачи *</label>
+
+            <input
+                type="text"
+                id="task-title"
+                placeholder="Введите название задачи"
+                minlength="1"
+                maxlength="150"
+                required
+            >
+
+        </div>
+
+        <div class="task-form-group">
+
+            <label for="task-description">Описание</label>
+
+            <textarea
+                id="task-description"
+                rows="4"
+                placeholder="Добавь подробности задачи..."
+            ></textarea>
+
+        </div>
+
+        <div class="task-form-grid">
+
+            <div class="task-form-group">
+
+                <label for="task-status">Статус</label>
+
+                <select id="task-status">
+                    <option value="pending">Ожидает выполнения</option>
+                    <option value="in_progress">В процессе</option>
+                    <option value="completed">Выполнена</option>
+                </select>
+
+            </div>
+
+            <div class="task-form-group">
+
+                <label for="task-priority">Приоритет</label>
+
+                <select id="task-priority">
+                    <option value="low">Низкий</option>
+                    <option value="medium" selected>Средний</option>
+                    <option value="high">Высокий</option>
+                </select>
+
+            </div>
+
+            <div class="task-form-group">
+
+                <label for="task-due-date">Срок выполнения</label>
+
+                <input
+                    type="datetime-local"
+                    id="task-due-date"
+                >
+
+            </div>
+
+            <div class="task-form-group">
+
+                <label for="task-category">Категория</label>
+
+                <select id="task-category">
+                    <option value="">Без категории</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <p id="task-form-message" role="status"></p>
+
+        <div class="task-form-actions">
+
+            <button
+                type="button"
+                id="cancel-task-button"
+                class="btn-secondary"
+            >
+                Отмена
+            </button>
+
+            <button type="submit" class="btn-add">
+                Создать задачу
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+<section class="task-filters-panel">
+    <form id="task-filters-form">
+
+        <div class="task-form-group">
+            <label for="task-search">Поиск задач</label>
+            <input
+                type="search"
+                id="task-search"
+                placeholder="Введите название задачи..."
+            >
+        </div>
+
+        <div class="task-filters-grid">
+
+            <div class="task-form-group">
+                <label for="filter-status">Статус</label>
+                <select id="filter-status">
+                    <option value="">Все статусы</option>
+                    <option value="pending">Ожидает выполнения</option>
+                    <option value="in_progress">В процессе</option>
+                    <option value="completed">Выполнена</option>
+                </select>
+            </div>
+
+            <div class="task-form-group">
+                <label for="filter-priority">Приоритет</label>
+                <select id="filter-priority">
+                    <option value="">Все приоритеты</option>
+                    <option value="low">Низкий</option>
+                    <option value="medium">Средний</option>
+                    <option value="high">Высокий</option>
+                </select>
+            </div>
+
+            <div class="task-form-group">
+                <label for="filter-category">Категория</label>
+                <select id="filter-category">
+                    <option value="">Все категории</option>
+                </select>
+            </div>
+
+            <div class="task-form-group">
+                <label for="filter-sort">Сортировка</label>
+                <select id="filter-sort">
+                    <option value="created_at_desc">Сначала новые</option>
+                    <option value="created_at_asc">Сначала старые</option>
+                    <option value="due_date_asc">Ближайший срок</option>
+                    <option value="due_date_desc">Дальний срок</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="task-filters-actions">
+            <button
+                type="button"
+                id="reset-filters-button"
+                class="btn-secondary"
+            >
+                Сбросить
+            </button>
+
+            <button type="submit" class="btn-add">
+                Применить
+            </button>
+        </div>
+
+    </form>
+</section>
+
+
+<div id="tasks-list">
+    <p class="muted-text">Загрузка задач...</p>
+</div>
+
+<p id="tasks-message" role="status"></p>
+
+
+<!-- Модальное окно удаления задачи -->
+
+<dialog id="delete-task-modal"
+        class="delete-modal"
+        aria-labelledby="delete-modal-title">
+
+    <div class="delete-modal-header">
+
+        <div class="delete-modal-icon">
+
+            <svg width="26" height="26"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M3 6h18"/>
+                <path d="M19 6v14H5V6"/>
+                <path d="M8 6V3h8v3"/>
+                <path d="M10 11v5"/>
+                <path d="M14 11v5"/>
+
+            </svg>
+
+        </div>
+
+        <button type="button"
+                id="close-delete-modal"
+                class="modal-close"
+                aria-label="Закрыть">
+            &times;
+        </button>
+
+    </div>
+
+    <h2 id="delete-modal-title">Удалить задачу?</h2>
+
+    <p class="delete-modal-description">
+        Ты действительно хочешь удалить задачу
+        «<strong id="delete-task-name"></strong>»?
+    </p>
+
+    <div class="delete-modal-warning">
+        Это действие нельзя отменить.
+    </div>
+
+    <div class="delete-modal-actions">
+
+        <button type="button"
+                id="cancel-delete-button"
+                class="btn-secondary"
+                autofocus>
+            Отмена
+        </button>
+
+        <button type="button"
+                id="confirm-delete-button"
+                class="btn-danger">
+            Удалить задачу
+        </button>
+
+    </div>
+
+</dialog>
+
+{% endblock %}

@@ -1,0 +1,176 @@
+{% extends "layout.html" %}
+
+{% block title %}Категории — TaskFlow{% endblock %}
+
+{% block page_content %}
+
+<div class="page-heading">
+
+    <h1>Категории</h1>
+
+    <button
+        id="new-category-button"
+        class="btn-add"
+        type="button"
+    >
+        + Новая категория
+    </button>
+
+</div>
+
+<p class="dashboard-subtitle">
+    Организуй свои задачи по категориям.
+</p>
+
+<section
+    id="category-form-panel"
+    class="task-form-panel"
+    hidden
+>
+
+    <h2 id="category-form-heading">
+        Создание категории
+    </h2>
+
+    <form id="category-create-form" method="post">
+
+        <div class="task-form-group">
+
+            <label for="category-name">
+                Название категории *
+            </label>
+
+            <input
+                type="text"
+                id="category-name"
+                placeholder="Например, Путешествия"
+                minlength="2"
+                maxlength="50"
+                required
+            >
+
+            <small class="category-form-hint">
+                От 2 до 50 символов.
+            </small>
+
+        </div>
+
+        <p id="category-form-message" role="status"></p>
+
+        <div class="task-form-actions">
+
+            <button
+                type="button"
+                id="cancel-category-button"
+                class="btn-secondary"
+            >
+                Отмена
+            </button>
+
+            <button type="submit" class="btn-add">
+                Создать категорию
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+<div id="categories-list" class="categories-grid">
+
+    <p class="muted-text">
+        Загрузка категорий...
+    </p>
+
+</div>
+
+<p id="categories-message" role="status"></p>
+
+<!-- Модальное окно удаления категории -->
+
+<dialog
+    id="delete-category-modal"
+    class="delete-modal"
+    aria-labelledby="delete-category-modal-title"
+>
+
+    <div class="delete-modal-header">
+
+        <div class="delete-modal-icon">
+
+            <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <path d="M3 6h18"/>
+                <path d="M8 6V4h8v2"/>
+                <path d="M19 6l-1 14H6L5 6"/>
+                <path d="M10 10v6"/>
+                <path d="M14 10v6"/>
+            </svg>
+
+        </div>
+
+        <button
+            type="button"
+            id="close-delete-category-modal"
+            class="modal-close"
+            aria-label="Закрыть"
+        >
+            &times;
+        </button>
+
+    </div>
+
+    <h2 id="delete-category-modal-title">
+        Удалить категорию?
+    </h2>
+
+    <p class="delete-modal-description">
+
+        Ты действительно хочешь удалить категорию
+        «<strong id="delete-category-name"></strong>»?
+
+    </p>
+
+    <div class="category-delete-notice">
+        Связанные задачи не будут удалены.
+        Они останутся без категории.
+    </div>
+
+    <div class="delete-modal-warning">
+        Это действие нельзя отменить.
+    </div>
+
+    <div class="delete-modal-actions">
+
+        <button
+            type="button"
+            id="cancel-delete-category-button"
+            class="btn-secondary"
+            autofocus
+        >
+            Отмена
+        </button>
+
+        <button
+            type="button"
+            id="confirm-delete-category-button"
+            class="btn-danger"
+        >
+            Удалить категорию
+        </button>
+
+    </div>
+
+</dialog>
+
+{% endblock %}
